@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-3252-ErdosGrahamCompositeFamilyFromPowersOfTwoAndThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a positive integer $m$ with $\\gcd(m,6)=1$ such that $2^k 3^\\ell m+1$ is composite for every pair of nonnegative integers $k$ and $\\ell$?",
+          "title": "Erdős and Graham’s question on an all-composite family from powers of two and three",
+          "value": "A proof would exhibit a coprime multiplier that makes all terms composite across both independently varying exponents. A disproof would show that every eligible multiplier produces at least one prime term."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $m$，满足 $\\gcd(m,6)=1$，使得对任意非负整数 $k$ 和 $\\ell$，$2^k 3^\\ell m+1$ 都是合数？",
+          "title": "埃尔德什与格雷厄姆关于二和三的幂生成合数族的问题",
+          "value": "证明可确立存在一个与六互素的正整数乘数，使两个指数独立变化时所得各项全为合数。否证则可确立每个符合条件的乘数都至少产生一个素数项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed page 27, first question in the paragraph beginning “Are there integers m”. 印刷页第 27 页，以“Are there integers m”起首的段落第一问。",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed the question in their 1980 monograph. Animish Sharma gave partial results on finite covering sets in 2026. / 埃尔德什与格雷厄姆在 1980 年专著中提出此问。Animish Sharma 于 2026 年给出了有限覆盖集方面的部分结果。",
+        "revision": "13ce8b046d206bee6178d7a59d6ddaae5f9ea6fa",
+        "sha256": "a0c9d62d5fb38689e95e498b685836759c66c74acf0f5fdcfcded753b419142b"
+      },
+      "state": "preparing",
+      "target_digest": "be299525e58df54a540ccb851aa98d9ec2bfa57195695a5bf68071a09083bafb"
+    }
+  }
 }
