@@ -1,3 +1,19 @@
+# Erdős and Graham’s question on an all-composite family from powers of two and three
+
+## Original statement
+
+Is there a positive integer $m$ with $\gcd(m,6)=1$ such that $2^k 3^\ell m+1$ is composite for every pair of nonnegative integers $k$ and $\ell$?
+
+## Source or original work
+
+Paul Erdős and Ronald L. Graham, Old and New Problems and Results in Combinatorial Number Theory, Monographies de L’Enseignement Mathématique 28, Université de Genève, 1980. Printed page 27, first question in the paragraph beginning “Are there integers m”.
+
+## Definitions and assumptions
+
+The multiplier satisfies $m\ge 1$. The exponents $k$ and $\ell$ vary independently over $\mathbb{Z}_{\ge 0}$, including $k=\ell=0$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
