@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality admits one and excludes zero. The natural-number domain excludes negative multipliers.",
+      "clause": "fixed-positive-multiplier",
+      "conclusion": "Every term uses the same bound m.",
+      "definitions": "A natural number strictly greater than zero is a positive integer.",
+      "dependencies": "The natural-number type and its strict order express the multiplier domain.",
+      "hypotheses": "The chosen m must also satisfy the adjoining coprimality condition.",
+      "nonvacuity": "One meets the positivity condition. Its family still has to pass the primality test.",
+      "quantifiers": "The existential binder chooses one m before either exponent is quantified.",
+      "scope_and_credit": "The monograph says integers. Bloom's entry 203 and Sharma's Section 1 explicitly use a positive multiplier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition excludes every multiple of two or three and admits one.",
+      "clause": "coprime-to-six",
+      "conclusion": "The multiplier carried into every term is coprime to six.",
+      "definitions": "Nat.Coprime m 6 expresses that the greatest common divisor of m and six is one.",
+      "dependencies": "The target uses the natural-number coprimality predicate from Mathlib.",
+      "hypotheses": "The target requires positivity and coprimality together.",
+      "nonvacuity": "One and five each satisfy both multiplier restrictions.",
+      "quantifiers": "The coprimality condition applies once to the multiplier bound outside the two universal quantifiers.",
+      "scope_and_credit": "The first question on printed page 27 specifies coprimality to six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes pairs with just one zero and the pair with two zeros. The latter gives m plus one.",
+      "clause": "independent-nonnegative-exponents",
+      "conclusion": "The compositeness condition holds at every independently chosen exponent pair.",
+      "definitions": "Natural numbers include zero. A zeroth power of either base is one.",
+      "dependencies": "Natural-number quantification and the zeroth-power rule determine all zero-exponent cases.",
+      "hypotheses": "The exponent binders carry no further bounds or relation between the two variables.",
+      "nonvacuity": "The exponent domain contains the pairs zero and zero, one and zero, and zero and one.",
+      "quantifiers": "Both universal binders sit inside the existential binder for m. Each variable ranges over all natural numbers.",
+      "scope_and_credit": "The printed question leaves the bounds implicit. Bloom's entry 203, the pinned Formal Conjectures statement, and Sharma's Section 1 use nonnegative exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two zero exponents, m equal to one gives the prime two and m equal to five gives the composite six.",
+      "clause": "all-terms-composite",
+      "conclusion": "The target requires the product of the two displayed powers with m, plus one, to be composite at every exponent pair.",
+      "definitions": "A natural number at least two is composite exactly when it is not prime.",
+      "dependencies": "The term uses natural-number arithmetic and Nat.Prime from Mathlib. Positivity supplies the lower bound for the compositeness equivalence.",
+      "hypotheses": "The multiplier and both powers are at least one. This makes the product plus one at least two.",
+      "nonvacuity": "The admissible multiplier one fails at two zero exponents, so eligibility alone does not imply the conclusion.",
+      "quantifiers": "The negated primality predicate is inside both exponent binders and applies term by term.",
+      "scope_and_credit": "The monograph asks that none of these terms be prime. Sharma's Sections 7 and 8 address density conditions and bounded covering obstructions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a1f1eea97d291addb7f3f06d06a44c913b653a9c55eec4d117d094bf1ccf7263",
+  "repository": "lean4human/L4H-20261212-201440-3252-ErdosGrahamCompositeFamilyFromPowersOfTwoAndThree",
+  "reviewer_operation": "site-review-xvp0XUziksKZ32aKTH7yKnyQ4qOZLDy00jjrdw9SNbU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This target covers the full first question in the paragraph beginning “Are there integers m” on printed page 27 of the 1980 monograph. The preceding Sierpiński discussion concerns positive multipliers. Bloom's Erdős Problems entry 203 and Sharma's Section 1 make positivity and nonnegative exponents explicit. The pinned Formal Conjectures statement uses the same quantifier order and natural-number exponents. Its coprimality condition already excludes zero because the greatest common divisor of zero and six is six. The frozen target makes positivity explicit and checks every exponent pair for a single eligible multiplier. Every term is at least two, so nonprimality and compositeness agree throughout the domain. A proof would establish existence. A disproof would show that every eligible multiplier has an exponent pair producing a prime. The adjacent questions in the monograph have distinct scopes.",
+  "source_digest": "83a8343441c7ca290f961e86fe013c00c29ad47f0ae1620b1e61edab61940161",
+  "target_id": "proposition"
+}
