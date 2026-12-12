@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is there a positive integer $m$",
+      "id": "fixed-positive-multiplier",
+      "lean_fragment": "∃ m : ℕ, 0 < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\gcd(m,6)=1$",
+      "id": "coprime-to-six",
+      "lean_fragment": "Nat.Coprime m 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponents $k$ and $\\ell$ vary independently over $\\mathbb{Z}_{\\ge 0}$, including $k=\\ell=0$.",
+      "id": "independent-nonnegative-exponents",
+      "lean_fragment": "∀ k l : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$2^k 3^\\ell m+1$ is composite",
+      "id": "all-terms-composite",
+      "lean_fragment": "¬ Nat.Prime (2 ^ k * 3 ^ l * m + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-21c015a4979b2837a78c860202b141250ead7b4e",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish that one eligible multiplier works for every exponent pair. A disproof would show that each eligible multiplier gives a prime for some pair.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question on page twenty-seven of their 1980 monograph. Animish Sharma reported partial results on finite covering sets in June 2026.",
+      "motivation": "The question extends the Sierpiński problem from powers of two alone to independent powers of two and three. One multiplier must make every term in the resulting family composite.",
+      "statement": "Is there a positive integer $m$ with $\\gcd(m,6)=1$ such that $2^k 3^\\ell m+1$ is composite for every pair of nonnegative integers $k$ and $\\ell$?",
+      "title": "Erdős and Graham’s question on an all-composite family from powers of two and three"
+    },
+    "zh": {
+      "contribution": "证明将确立一个符合条件的乘数可用于每一对指数。否证将表明每个符合条件的乘数都能在某一对指数下产生素数。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在一九八〇年专著的第二十七页提出此问。阿尼米什·夏尔马于二〇二六年六月报告了有限覆盖集方面的部分结果。",
+      "motivation": "这道题把只含二的幂的谢尔宾斯基问题推广到二和三的幂独立变化的情形。题目问能否用同一个乘数使所得各项都是合数。",
+      "statement": "是否存在正整数 $m$，满足 $\\gcd(m,6)=1$，使得对任意非负整数 $k$ 和 $\\ell$，$2^k 3^\\ell m+1$ 都是合数？",
+      "title": "埃尔德什与格雷厄姆关于二和三的幂生成合数族的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-3252-ErdosGrahamCompositeFamilyFromPowersOfTwoAndThree",
+  "review_scope": {
+    "boundary_cases": "When k is zero the power of two is one. When l is zero the power of three is one. At the pair with both exponents zero the term is m plus one. Every term is at least two, including at that pair.",
+    "correspondence": {
+      "conclusion": "Every term at every exponent pair is composite for the chosen multiplier.",
+      "correspondence": "The outer existential binds the multiplier used in both eligibility conditions and in every term. Two nested universal binders range over all exponent pairs independently. The term uses the powers of two and three with their respective exponents, then multiplies by m and adds one.",
+      "definitions": "Nat.Coprime m 6 is the condition that the greatest common divisor is one. Every term is at least two, so the negation of Nat.Prime expresses compositeness.",
+      "hypotheses": "The same natural number m is positive and coprime to six for the entire family. Both exponents are unrestricted natural numbers.",
+      "reviewer": "site-review-xvp0XUziksKZ32aKTH7yKnyQ4qOZLDy00jjrdw9SNbU",
+      "scope": "This is the first powers-of-two-and-three question on printed page 27. The questions about arbitrary prime bases and about covering systems are separate. Sharma's report documents partial results and gives the open status as of 21 June 2026.",
+      "source_statement": "On printed page 27 of their 1980 monograph, Erdős and Graham first ask for an integer m coprime to six such that none of the terms formed from powers of two and three, times m, plus one is prime. Bloom's Erdős Problems entry 203 and Sharma's report, Section 1, state the positive multiplier and nonnegative exponents explicitly."
+    },
+    "dependencies": "The target imports Mathlib and uses its natural-number power, multiplication, addition, coprimality and primality. Formal Conjectures at commit 9bc65daced6ad17f08f3fada894af359ce75c38b supplies an independent statement cross-check in FormalConjectures/ErdosProblems/203.lean.",
+    "domains": "The multiplier is a natural number constrained to be positive. Each exponent ranges independently over the natural numbers, including zero. All terms are natural numbers.",
+    "nonvacuity": "One is positive and coprime to six, so the eligibility conditions admit candidates. That candidate gives the prime two at the pair with both exponents zero and therefore fails the universal conclusion.",
+    "preparer": "site-publication-21c015a4979b2837a78c860202b141250ead7b4e",
+    "reviewer": "site-review-xvp0XUziksKZ32aKTH7yKnyQ4qOZLDy00jjrdw9SNbU",
+    "source_sha256": "83a8343441c7ca290f961e86fe013c00c29ad47f0ae1620b1e61edab61940161",
+    "target_digest": "be299525e58df54a540ccb851aa98d9ec2bfa57195695a5bf68071a09083bafb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Printed page 27, first question in the paragraph beginning “Are there integers m”. 印刷页第 27 页，以“Are there integers m”起首的段落第一问。",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the question in their 1980 monograph. Animish Sharma gave partial results on finite covering sets in 2026. / 埃尔德什与格雷厄姆在 1980 年专著中提出此问。Animish Sharma 于 2026 年给出了有限覆盖集方面的部分结果。",
+    "revision": "21c015a4979b2837a78c860202b141250ead7b4e",
+    "sha256": "83a8343441c7ca290f961e86fe013c00c29ad47f0ae1620b1e61edab61940161"
+  },
+  "source_digest": "83a8343441c7ca290f961e86fe013c00c29ad47f0ae1620b1e61edab61940161",
+  "sources": {
+    "README.md": {
+      "sha256": "83a8343441c7ca290f961e86fe013c00c29ad47f0ae1620b1e61edab61940161"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ m : ℕ, 0 < m ∧ Nat.Coprime m 6 ∧ ∀ k l : ℕ, ¬ Nat.Prime (2 ^ k * 3 ^ l * m + 1)\n)\n",
+    "state": "preparing",
+    "target_digest": "be299525e58df54a540ccb851aa98d9ec2bfa57195695a5bf68071a09083bafb"
+  },
+  "target_id": "proposition"
+}

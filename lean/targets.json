@@ -24,6 +24,30 @@
           "value": "证明可确立存在一个与六互素的正整数乘数，使两个指数独立变化时所得各项全为合数。否证则可确立每个符合条件的乘数都至少产生一个素数项。"
         }
       },
+      "review": {
+        "boundary_cases": "When k is zero the power of two is one. When l is zero the power of three is one. At the pair with both exponents zero the term is m plus one. Every term is at least two, including at that pair.",
+        "correspondence": {
+          "conclusion": "Every term at every exponent pair is composite for the chosen multiplier.",
+          "correspondence": "The outer existential binds the multiplier used in both eligibility conditions and in every term. Two nested universal binders range over all exponent pairs independently. The term uses the powers of two and three with their respective exponents, then multiplies by m and adds one.",
+          "definitions": "Nat.Coprime m 6 is the condition that the greatest common divisor is one. Every term is at least two, so the negation of Nat.Prime expresses compositeness.",
+          "hypotheses": "The same natural number m is positive and coprime to six for the entire family. Both exponents are unrestricted natural numbers.",
+          "reviewer": "site-review-xvp0XUziksKZ32aKTH7yKnyQ4qOZLDy00jjrdw9SNbU",
+          "scope": "This is the first powers-of-two-and-three question on printed page 27. The questions about arbitrary prime bases and about covering systems are separate. Sharma's report documents partial results and gives the open status as of 21 June 2026.",
+          "source_statement": "On printed page 27 of their 1980 monograph, Erdős and Graham first ask for an integer m coprime to six such that none of the terms formed from powers of two and three, times m, plus one is prime. Bloom's Erdős Problems entry 203 and Sharma's report, Section 1, state the positive multiplier and nonnegative exponents explicitly."
+        },
+        "dependencies": "The target imports Mathlib and uses its natural-number power, multiplication, addition, coprimality and primality. Formal Conjectures at commit 9bc65daced6ad17f08f3fada894af359ce75c38b supplies an independent statement cross-check in FormalConjectures/ErdosProblems/203.lean.",
+        "domains": "The multiplier is a natural number constrained to be positive. Each exponent ranges independently over the natural numbers, including zero. All terms are natural numbers.",
+        "evidence": {
+          "audit_sha256": "f5526d34c17cff86eaea8c1b70aef64c24b394bc22ef10b9925da302e079a7fe",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a1f1eea97d291addb7f3f06d06a44c913b653a9c55eec4d117d094bf1ccf7263"
+        },
+        "nonvacuity": "One is positive and coprime to six, so the eligibility conditions admit candidates. That candidate gives the prime two at the pair with both exponents zero and therefore fails the universal conclusion.",
+        "preparer": "site-publication-21c015a4979b2837a78c860202b141250ead7b4e",
+        "reviewer": "site-review-xvp0XUziksKZ32aKTH7yKnyQ4qOZLDy00jjrdw9SNbU",
+        "source_sha256": "83a8343441c7ca290f961e86fe013c00c29ad47f0ae1620b1e61edab61940161",
+        "target_digest": "be299525e58df54a540ccb851aa98d9ec2bfa57195695a5bf68071a09083bafb"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "21c015a4979b2837a78c860202b141250ead7b4e",
         "sha256": "83a8343441c7ca290f961e86fe013c00c29ad47f0ae1620b1e61edab61940161"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "be299525e58df54a540ccb851aa98d9ec2bfa57195695a5bf68071a09083bafb"
     }
   }
